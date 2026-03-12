@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ page_title }}</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 100px;
+  background-color: #f4f4f4;
+}
+
+.container {
+  background: white;
+  padding: 40px;
+  margin: auto;
+  width: 50%;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  color: #0a58ca;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>{{ page_heading }}</h1>
+<p>{{ page_message }}</p>
+<p><b>Deployed using Terraform + Ansible</b></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+---
+- name: Configure nginx web server
+  hosts: web
+  become: true
+
+  vars:
+    page_title: "Terraform + Ansible Project"
+    page_heading: "Terraform + Ansible Project"
+    page_message: "Welcome to Nginx"
+
+  tasks:
+
+    - name: Update apt package cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Ensure nginx is enabled and started
+      service:
+        name: nginx
+        enabled: true
+        state: started
+
+    - name: Deploy custom index page
+      template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
